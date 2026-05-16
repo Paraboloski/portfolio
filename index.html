@@ -1,233 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!--
-    INTESTAZIONE / METADATI
-    Modifica qui titolo browser, descrizione SEO, anteprime social e immagini di preview.
-    I testi visibili nella pagina NON stanno qui: sono in portfolio-config.js e nelle funzioni render in main.js.
-  -->
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Paraboloski | Quest for the Code</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <meta name="author" content="Paraboloski">
+  <meta name="theme-color" content="#060d1f">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <title>Paraboloski | Quest for the Code</title>
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image" content="images/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <meta property="og:site_name" content="Quest for the Code">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+  <meta property="og:url" content="https://github.com/Paraboloski/">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta property="og:title" content="Paraboloski | Quest for the Code 🎮">
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-  <meta name="theme-color" content="#060d1f">
-
-  <meta name="description" content="Paraboloski — Software Engineer. Interactive RPG-style portfolio. Full Stack, DevOps and Cloud. Explore my quest for the code!">
-  <meta name="author" content="Paraboloski">
   <meta name="keywords" content="Paraboloski, Software Engineer, Full Stack, DevOps, Cloud, Portfolio">
-
-  <meta property="og:type"        content="website">
-  <meta property="og:url"         content="https://github.com/Paraboloski/">
-  <meta property="og:title"       content="Paraboloski | Quest for the Code 🎮">
-  <meta property="og:description" content="An interactive RPG-style developer portfolio. Explore 7 zones — Skills, Projects, Experience, Education & more. Built with Java, Spring Boot & Microservices.">
-  <meta property="og:image"       content="images/og-image.png">
-  <meta property="og:image:width"  content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:site_name"   content="Quest for the Code">
-  <meta property="og:locale"      content="en_US">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <meta property="og:description" content="An interactive RPG-style developer portfolio. Explore 7 zones — Skills, Projects, Experience, Education & more.">
+  <meta name="description"content="Paraboloski — Software Engineer. Interactive RPG-style portfolio. Full Stack, DevOps and Cloud. Explore my quest for the code!">
 </head>
+
 <body>
 
-<!--
-  SFONDO STELLATO
-  Questo canvas viene disegnato da main.js nelle funzioni initStars() e drawStars().
-  Per cambiare colori, densita o movimento delle stelle cerca "SFONDO STELLATO" in main.js.
--->
-<canvas id="stars"></canvas>
+  <canvas id="stars"></canvas>
 
-<!--
-  SCHERMATA INIZIALE
-  Gli elementi con id t-name, t-avatar, t-role, t-tagline e t-copy sono riempiti da bootFromConfig() in main.js.
-  Per cambiare nome, avatar, ruolo o tagline modifica portfolio-config.js > profile.
-  Il pulsante chiama startGame(), che passa alla mappa mondo.
--->
-<div id="title-screen" class="screen active">
-  <div class="title-glow">
-    <div class="title-game glitch" id="t-name"></div>
-    <div class="title-sub">QUEST FOR THE CODE</div>
-    <span class="hero-sprite" id="t-avatar"></span>
-    <div id="t-role"    style="font-size:14px; color:var(--dim); margin-top:16px; letter-spacing:2px;"></div>
-    <div id="t-tagline" style="font-size:13px; color:var(--dim); margin-top:7px;"></div>
-    <button class="press-start" onclick="startGame()">▶  PRESS START</button>
-    <div class="title-credits" id="t-copy"></div>
+  <div id="title-screen" class="screen active">
+    <div class="title-glow">
+      <div class="title-game glitch" id="t-name"></div>
+      <div class="title-sub">QUEST FOR THE CODE</div>
+      <span class="hero-sprite" id="t-avatar"></span>
+      <div id="t-role" style="font-size:14px; color:var(--dim); margin-top:16px; letter-spacing:2px;"></div>
+      <div id="t-tagline" style="font-size:13px; color:var(--dim); margin-top:7px;"></div>
+      <button class="press-start" onclick="startGame()">▶ PRESS START</button>
+      <div class="title-credits" id="t-copy"></div>
+    </div>
   </div>
-</div>
 
-<!--
-  HUD SUPERIORE
-  Barra sempre visibile dopo "PRESS START": nome, HP/XP, controlli audio e navigazione desktop.
-  Per aggiungere/rimuovere una zona aggiorna sia questi pulsanti sia ZONE_ORDER e la mappa delle funzioni render in main.js.
-  Su mobile la navigazione principale viene nascosta dal CSS e resta attiva la barra di navigazione inferiore.
--->
-<div id="hud">
-  <span class="hud-name" id="hud-name"></span>
-  <div class="bar-wrap">
-    <span class="bar-label">HP</span>
-    <div class="bar"><div class="bar-fill hp-fill" style="width:100%"></div></div>
-  </div>
-  <div class="bar-wrap">
-    <span class="bar-label">XP</span>
-    <div class="bar"><div class="bar-fill xp-fill" id="xp-bar" style="width:20%"></div></div>
-  </div>
-  <span class="hud-level" id="hud-level"></span>
+  <div id="hud">
+    <span class="hud-name" id="hud-name"></span>
+    <div class="bar-wrap">
+      <span class="bar-label">HP</span>
+      <div class="bar">
+        <div class="bar-fill hp-fill" style="width:100%"></div>
+      </div>
+    </div>
+    <div class="bar-wrap">
+      <span class="bar-label">XP</span>
+      <div class="bar">
+        <div class="bar-fill xp-fill" id="xp-bar" style="width:20%"></div>
+      </div>
+    </div>
+    <span class="hud-level" id="hud-level"></span>
 
-  <!-- CONTROLLI AUDIO: i pulsanti chiamano toggleMusic() e toggleSFX() in main.js. -->
-  <div class="audio-controls">
-    <button class="audio-btn active" id="btn-music" onclick="toggleMusic()" title="Toggle Background Music">
-      <span class="audio-icon">♪</span>
-      <span class="audio-label">ANTHEM</span>
+    <div class="audio-controls">
+      <button class="audio-btn active" id="btn-music" onclick="toggleMusic()" title="Toggle Background Music">
+        <span class="audio-icon">♪</span>
+        <span class="audio-label">BGM MUSIC</span>
+      </button>
+      <button class="audio-btn active" id="btn-sfx" onclick="toggleSFX()" title="Toggle Sound Effects">
+        <span class="audio-icon">*</span>
+        <span class="audio-label">SFX</span>
+      </button>
+    </div>
+
+    <div class="hud-nav">
+      <button class="nav-btn" data-zone="map" onclick="playClick();backToMap()">🗺 MAP</button>
+      <button class="nav-btn" data-zone="about" onclick="playClick();showZone('about')">👤 About</button>
+      <button class="nav-btn" data-zone="skills" onclick="playClick();showZone('skills')">⚡ Skills</button>
+      <button class="nav-btn" data-zone="experience" onclick="playClick();showZone('experience')">💼 EXP</button>
+      <button class="nav-btn" data-zone="projects" onclick="playClick();showZone('projects')">🏗 Projects</button>
+      <button class="nav-btn" data-zone="education" onclick="playClick();showZone('education')">🎓 Study</button>
+      <button class="nav-btn" data-zone="contact" onclick="playClick();showZone('contact')">📡 Contact me</button>
+    </div>
+  </div>
+
+  <div id="world-screen" class="screen">
+    <div style="text-align:center; margin-bottom:16px;">
+      <div style="font-family:'Press Start 2P',monospace; font-size:9px; color:var(--dim);">SELECT YOUR DESTINATION
+      </div>
+    </div>
+
+    <div class="world-grid">
+      <div class="zone-card" onclick="showZone('about')">
+        <span class="zone-icon">👤</span>
+        <div class="zone-name">CHARACTER</div>
+        <div class="zone-desc">Who am i?</div>
+      </div>
+      <div class="zone-card" onclick="showZone('skills')">
+        <span class="zone-icon">⚡</span>
+        <div class="zone-name">SKILLS</div>
+        <div class="zone-desc">expertise</div>
+      </div>
+      <div class="zone-card" onclick="showZone('experience')">
+        <span class="zone-icon">💼</span>
+        <div class="zone-name">EXPERIENCES</div>
+        <div class="zone-desc">Work & Internship</div>
+      </div>
+      <div class="zone-card" onclick="showZone('projects')">
+        <span class="zone-icon">🏗</span>
+        <div class="zone-name">PROJECTS</div>
+        <div class="zone-desc">Github Repos</div>
+      </div>
+      <div class="zone-card" onclick="showZone('education')">
+        <span class="zone-icon">🎓</span>
+        <div class="zone-name">EDUCATION</div>
+        <div class="zone-desc">Degrees & Specializations</div>
+      </div>
+      <div class="zone-card" onclick="showZone('contact')">
+        <span class="zone-icon">📡</span>
+        <div class="zone-name">PARABOLA</div>
+        <div class="zone-desc">Send a message</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="panel-screen" class="screen">
+    <div class="panel-content" id="panel-content"></div>
+  </div>
+
+  <div id="bottom-nav">
+    <button class="bnav-btn" data-zone="map" onclick="playClick();backToMap()">
+      <span class="bnav-icon">🗺</span>MAP
     </button>
-    <button class="audio-btn active" id="btn-sfx" onclick="toggleSFX()" title="Toggle Sound Effects">
-      <span class="audio-icon">*</span>
-      <span class="audio-label">SPELL</span>
+    <button class="bnav-btn" data-zone="about" onclick="playClick();showZone('about')">
+      <span class="bnav-icon">👤</span>ABOUT
+    </button>
+    <button class="bnav-btn" data-zone="skills" onclick="playClick();showZone('skills')">
+      <span class="bnav-icon">⚡</span>SKILLS
+    </button>
+    <button class="bnav-btn" data-zone="experience" onclick="playClick();showZone('experience')">
+      <span class="bnav-icon">💼</span>EXP
+    </button>
+    <button class="bnav-btn" data-zone="projects" onclick="playClick();showZone('projects')">
+      <span class="bnav-icon">🏗</span>PROJ
+    </button>
+    <button class="bnav-btn" data-zone="education" onclick="playClick();showZone('education')">
+      <span class="bnav-icon">🎓</span>EDU
+    </button>
+    <button class="bnav-btn" data-zone="contact" onclick="playClick();showZone('contact')">
+      <span class="bnav-icon">📡</span>CONTACT
     </button>
   </div>
 
-  <div class="hud-nav">
-    <button class="nav-btn" onclick="playClick();showZone('about')">👤 About</button>
-    <button class="nav-btn" onclick="playClick();showZone('skills')">⚡ Skills</button>
-    <button class="nav-btn" onclick="playClick();showZone('experience')">💼 EXP</button>
-    <button class="nav-btn" onclick="playClick();showZone('projects')">🏗 Projects</button>
-    <button class="nav-btn" onclick="playClick();showZone('education')">🎓 Study</button>
-    <button class="nav-btn" onclick="playClick();showZone('achievements')">🏆 Awards</button>
-    <button class="nav-btn" onclick="playClick();showZone('contact')">📡 Contact</button>
-    <button class="nav-btn" onclick="playClick();backToMap()">🗺 MAP</button>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════
-     MAPPA MONDO
-══════════════════════════════════════ -->
-<!--
-  MAPPA MONDO / CARD DELLE SEZIONI
-  Ogni .zone-card apre una sezione tramite showZone('chiave-zona') in main.js.
-  Le chiavi valide sono definite in main.js > ZONE_ORDER e collegate alle funzioni render in showZone().
-  Per cambiare icona, titolo o descrizione della card modifica il markup qui sotto.
-  Per cambiare il contenuto aperto al click modifica il relativo renderX() in main.js.
--->
-<div id="world-screen" class="screen">
-  <div style="text-align:center; margin-bottom:16px;">
-    <div style="font-family:'Press Start 2P',monospace; font-size:9px; color:var(--dim);">SELECT YOUR DESTINATION</div>
+  <div id="dialog-box">
+    <div class="dialog-name" id="dialog-name">NARRATOR</div>
+    <div class="dialog-text" id="dialog-text"></div>
+    <div class="dialog-close" onclick="closeDialog()">▼ CONTINUE</div>
   </div>
 
-  <!-- Sezioni principali nel layout 4 + 3. -->
-  <div class="world-grid">
-    <div class="zone-card" onclick="showZone('about')">
-      <span class="zone-icon">👤</span>
-      <div class="zone-name">CHARACTER</div>
-      <div class="zone-desc">Who is this hero?</div>
-    </div>
-    <div class="zone-card" onclick="showZone('skills')">
-      <span class="zone-icon">⚡</span>
-      <div class="zone-name">SKILLS FORGE</div>
-      <div class="zone-desc">Mastered abilities</div>
-    </div>
-    <div class="zone-card" onclick="showZone('experience')">
-      <span class="zone-icon">💼</span>
-      <div class="zone-name">BATTLE LOG</div>
-      <div class="zone-desc">Wars fought & won</div>
-    </div>
-    <div class="zone-card" onclick="showZone('projects')">
-      <span class="zone-icon">🏗</span>
-      <div class="zone-name">ARTIFACT HALL</div>
-      <div class="zone-desc">Epic creations forged</div>
-    </div>
-  </div>
-
-  <!-- Sezioni rimanenti centrate sotto la prima riga. -->
-  <div class="world-grid-last">
-    <div class="zone-card" onclick="showZone('education')">
-      <span class="zone-icon">🎓</span>
-      <div class="zone-name">ACADEMY</div>
-      <div class="zone-desc">Knowledge scrolls</div>
-    </div>
-    <div class="zone-card" onclick="showZone('achievements')">
-      <span class="zone-icon">🏆</span>
-      <div class="zone-name">TROPHY VAULT</div>
-      <div class="zone-desc">Legendary achievements</div>
-    </div>
-    <div class="zone-card" onclick="showZone('contact')">
-      <span class="zone-icon">📡</span>
-      <div class="zone-name">PARABOLA</div>
-      <div class="zone-desc">Send a message</div>
-    </div>
-  </div>
-</div>
-
-<!--
-  SCHERMATA PANNELLO / CONTENITORE SEZIONI
-  Questo div resta vuoto in HTML: main.js inserisce dinamicamente il contenuto in #panel-content.
-  Cerca "RENDERER DELLE SEZIONI" in main.js per modificare About, Skills, Experience, Projects, Education, Achievements e Contact.
--->
-<div id="panel-screen" class="screen">
-  <div class="panel-content" id="panel-content"></div>
-</div>
-
-<!-- ══════════════════════════════════════
-     BARRA DI NAVIGAZIONE INFERIORE
-══════════════════════════════════════ -->
-<!--
-  BARRA INFERIORE / NAVIGAZIONE MOBILE E RAPIDA
-  Deve restare sincronizzata con le card della mappa mondo e con updateBottomNav() in main.js.
-  Se aggiungi una nuova zona: aggiungi un pulsante qui, una card sopra, la chiave in ZONE_ORDER e una funzione render.
--->
-<div id="bottom-nav">
-  <button class="bnav-btn" onclick="playClick();backToMap()">
-    <span class="bnav-icon">🗺</span>MAP
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('about')">
-    <span class="bnav-icon">👤</span>ABOUT
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('skills')">
-    <span class="bnav-icon">⚡</span>SKILLS
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('experience')">
-    <span class="bnav-icon">💼</span>EXP
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('projects')">
-    <span class="bnav-icon">🏗</span>PROJ
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('education')">
-    <span class="bnav-icon">🎓</span>EDU
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('achievements')">
-    <span class="bnav-icon">🏆</span>AWARDS
-  </button>
-  <button class="bnav-btn" onclick="playClick();showZone('contact')">
-    <span class="bnav-icon">📡</span>CONTACT
-  </button>
-</div>
-
-<!-- ══════════════════════════════════════
-     FINESTRA DI DIALOGO
-══════════════════════════════════════ -->
-<!--
-  FINESTRA DI DIALOGO / MESSAGGI DI SISTEMA
-  Usata da showDialog(name, text) in main.js per messaggi narrativi, errori form e conferme.
-  Per cambiare stile guarda #dialog-box in styles.css; per cambiare testi cerca showDialog(...) in main.js.
--->
-<div id="dialog-box">
-  <div class="dialog-name" id="dialog-name">NARRATOR</div>
-  <div class="dialog-text" id="dialog-text"></div>
-  <div class="dialog-close" onclick="closeDialog()">▼ CONTINUE</div>
-</div>
-
-<!-- ══════════════════════════════════════
-     SCRIPT (prima la config, poi main)
-══════════════════════════════════════ -->
-<!--
-  ORDINE DEGLI SCRIPT
-  portfolio-config.js deve essere caricato prima di main.js: main.js legge PORTFOLIO_CONFIG all'avvio.
-  Per modificare dati personali/progetti/skill usa portfolio-config.js; per logica e rendering usa main.js.
--->
-<script src="portfolio-config.js"></script>
-<script src="main.js"></script>
+  <script src="portfolio-config.js"></script>
+  <script src="main.js"></script>
 
 </body>
+
 </html>

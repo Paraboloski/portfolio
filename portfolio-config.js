@@ -1,90 +1,54 @@
 const PORTFOLIO_CONFIG = {
   profile: {
-    name: "Andrea Petracca",
-    title: "Software Engineer",
     company: "",
-    tagline: "Full Stack ⚡ DevOps ⚡ Cloud",
+    yearsExp: "",
+    avatar: "👨‍💻",
+    githubRepos: "",
     level: "ENGINEER",
     location: "Italy",
-    status: "Open to Opportunities",
-    avatar: "👨‍💻",
-    bio: "Software Engineer focused on building scalable applications, backend systems and cloud-native infrastructures. Experienced with Java, Spring Boot, JavaScript/TypeScript, Go and DevOps technologies including Docker, Kubernetes and CI/CD pipelines.",
-    creed: "Passionate about clean architecture, automation and continuous learning. I enjoy building reliable software and improving development workflows through DevOps and cloud technologies.",
-    yearsExp: "",
-    projectsShipped: "",
     techStackSize: "",
-    githubRepos: "",
+    projectsShipped: "",
+    name: "Andrea Petracca",
+    title: "Software Engineer",
+    status: "Open to Opportunities",
+    tagline: "Full Stack ⚡ DevOps ⚡ Cloud",
+    bio: "Curious, proactive, and growth-oriented, with a strong teamwork attitude and a solid drive for learning.",
   },
   contact: {
     linkedin: "https://www.linkedin.com/in/andrea-petracca-68a732409/",
     github: "https://github.com/Paraboloski/",
     website: "",
 
-    // To update: go to formspree.io → your form → copy the endpoint URL
-    formspreeUrl: "",
+    formspreeUrl: "https://formspree.io/f/mykvggrl",
   },
 
-  skills: [
-    { name: "Go (Fiber)", pct: 90 },
-    { name: "Python", pct: 82 },
+skills: [
+  { name: "Java", pct: 86 },
+  { name: "Python", pct: 90 },
+  { name: "Go (Golang)", pct: 88 },
 
-    { name: "Java & Spring Boot", pct: 85 },
-    { name: "JavaScript / TypeScript", pct: 75 },
-    { name: "React / Next.js", pct: 70 },
+  { name: "React", pct: 70 },
+  { name: "JavaScript", pct: 75 },
+  { name: "TypeScript", pct: 75 },
 
-    { name: "REST APIs", pct: 88 },
-    { name: "MongoDB", pct: 85 },
-    { name: "SQL / Databases", pct: 80 },
+  { name: "MongoDB", pct: 85 },
+  { name: "PostgreSQL", pct: 85 },
 
-    { name: "Docker", pct: 85 },
-    { name: "Kubernetes", pct: 75 },
+  { name: "Docker", pct: 87 },
+  { name: "Kubernetes (Kind)", pct: 78 },
 
-    { name: "CI/CD", pct: 82 },
-    { name: "GitHub Actions", pct: 85 },
-    { name: "Jenkins", pct: 78 },
+  { name: "CI/CD", pct: 88 },
 
-    { name: "AWS", pct: 70 },
-  ],
-
-  techTags: [
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-
-    "Java",
-    "Spring Boot",
-    "Go",
-    "Fiber",
-    "Python",
-
-    "REST APIs",
-    "SQL",
-    "PostgreSQL",
-    "MySQL",
-    "MongoDB",
-
-    "Docker",
-    "Kubernetes",
-    "AWS",
-
-    "Git",
-    "GitHub",
-    "GitHub Actions",
-    "Jenkins",
-
-    "CI/CD",
-    "DevOps",
-    "Cloud",
-  ],
+  { name: "AWS", pct: 80 },
+],
 
   experience: [
     {
       icon: "⚔️",
-      title: "",
-      company: "",
-      date: "",
-      desc: ""
+      title: "Junior IT Intern",
+      company: "Vidyasoft s.r.l.",
+      date: "12/01/2026 - 19/04/2026",
+      desc: "Backend engineering internship focused on building microservices in Python (FastAPI) and Golang (Fiber), implementing CI/CD pipelines with Jenkins, and deploying containerized applications on Kubernetes (Kind). The role included integrating observability and security tools (Graylog, OpenSearch, Trivy, SonarQube), using LocalStack for AWS service simulation, and connecting external services such as Stripe."
     }
   ],
 
@@ -107,9 +71,9 @@ const PORTFOLIO_CONFIG = {
     },
     {
       icon: "🌐",
-      degree: "",
-      school: "ITS Academy Apulia Digital",
-      year: "2024 -2026",
+      degree: "Applied Technologies Diploma (EQF 5)",
+      school: "Apulia Digital Maker ITS Academy",
+      year: "2025 - Ongoing",
       desc: ""
     },
   ],
